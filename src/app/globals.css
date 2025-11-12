@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #31487A;
+  --border: #0096ff;
+  --muted-foreground: #666666;
+  --primary: #0096ff;
+  --sidebar-foreground: #1a1a1a;
+  --hover: #eff6ff;
+  --border-color: #31487A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-hover: var(--hover);
+  --sidebar-foregrond: var(--sidebar-foreground);
+  --foreground: var(--foreground);
+  --color-border-sec: var(--border-color);
+}
+
+body {
+  background: var(--background);
+  /* color: var(--foreground); */
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+*,
+::before,
+::after {
+  /* --tw-border-opacity: 1; */
+  border-color: var(--color-border) !important;
+}
+
+@layer components {
+  .stat-card {
+    @apply bg-white rounded-lg p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-200;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 p-2  hover:bg-hover hover:text-foreground rounded-lg transition-colors duration-200 cursor-pointer;
+  }
+
+  .sidebar-item.active {
+    @apply bg-blue-50;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:shadow-xl {
+    --tw-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color),
+      0 8px 10px -6px var(--tw-shadow-color);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+      var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+}
+
+th{
+  color: #666;
+}
+button{
+  cursor: pointer;
+}
