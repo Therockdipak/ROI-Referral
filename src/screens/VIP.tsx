@@ -169,20 +169,19 @@ export default function VipRequirementsTable() {
                     <InfoTile label="Direct Referrals" value={String(data.referral?.directReferrals ?? "—")} />
                     <InfoTile label="Your Team Members" value={String(data.referral?.teamMembers ?? "—")} />
                     <InfoTile label="Team Deposits" value={fmtUSDc(data.referral?.teamDepositsCents)} />
-                    <InfoTile label="Fast Track Achieved" value={`${data.referral?.unlocked ? 'Yes' : 'No'}`} />
-                    <InfoTile label="Fast Track Directs" value={`${data.referral?.directsInWindow || 0}`} />
+                    {/* <InfoTile label="Fast Track Achieved" value={`${data.referral?.unlocked ? 'Yes' : 'No'}`} /> */}
+                    {/* <InfoTile label="Fast Track Directs" value={`${data.referral?.directsInWindow || 0}`} /> */}
                     {/*<InfoTile label="Fast Track Achieved" value={`${data.referral?.unlocked ? 'Yes' : 'No'}`} />*/}
-                    <InfoTile label="Fast Track Started At" value={fmtTs(data.referral?.windowStart)} />
-                    <InfoTile label="Fast Track End/s At" value={fmtTs(data.referral?.windowEnd)} />
+                    {/* <InfoTile label="Fast Track Started At" value={fmtTs(data.referral?.windowStart)} /> */}
+                    {/* <InfoTile label="Fast Track End/s At" value={fmtTs(data.referral?.windowEnd)} /> */}
                 </div>
             </section>
             {/* VIP header + smart claim + pending summary */}
-            <section className="rounded-xl border p-4">
+            {/* <section className="rounded-xl border p-4">
                 <div className="flex items-center justify-between gap-3">
                     <h3 className="text-lg font-semibold">VIP</h3>
 
                     <div className="flex items-center gap-3">
-                        {/* Pending VIP Rewards */}
                         <div className="text-sm tabular-nums">
                             <span className="text-muted-foreground mr-1">Pending:</span>
                             <span className="font-medium">{fmtUSDCents(pendingVipTokens)}</span>
@@ -203,14 +202,8 @@ export default function VipRequirementsTable() {
                     </div>
                 </div>
 
-                {/*<div className="mt-3 grid gap-2">*/}
-                {/*    <div className="flex items-center gap-2">*/}
-                {/*        <span className="text-sm text-muted-foreground">VIP Level</span>*/}
-                {/*        <span className="font-semibold">VIP {vipLevel}</span>*/}
-                {/*    </div>*/}
-                {/*</div>*/}
+                
 
-                {/* Progress to next VIP */}
                 {(() => {
                     const currentLevel = vipLevel;
                     const nextReq = getNextVipReq(currentLevel);
@@ -240,7 +233,6 @@ export default function VipRequirementsTable() {
                                 <div className="text-xs text-muted-foreground">Current: VIP {vipLevel}</div>
                             </div>
 
-                            {/* Self Stake */}
                             <div className="mt-3">
                                 <div className="flex items-center justify-between text-sm mb-2">
                                     <div className="flex items-center gap-2 mb-2">
@@ -254,7 +246,6 @@ export default function VipRequirementsTable() {
                                 <Progress value={pctSelf} />
                             </div>
 
-                            {/* Directs */}
                             {nextReq.directs > 0 && (
                                 <div className="mt-3">
                                     <div className="flex items-center justify-between text-sm mb-2">
@@ -270,7 +261,6 @@ export default function VipRequirementsTable() {
                                 </div>
                             )}
 
-                            {/* Directs with VIP1 */}
                             {nextReq.directsVip1 > 0 && (
                                 <div className="mt-3">
                                     <div className="flex items-center justify-between text-sm mb-2">
@@ -286,7 +276,6 @@ export default function VipRequirementsTable() {
                                 </div>
                             )}
 
-                            {/* Team size */}
                             {nextReq.team > 0 && (
                                 <div className="mt-3">
                                     <div className="flex items-center justify-between text-sm mb-2">
@@ -308,17 +297,16 @@ export default function VipRequirementsTable() {
                         </div>
                     );
                 })()}
-            </section>
+            </section> */}
 
             {/* Full table */}
             {/* VIP Levels (responsive) */}
-            <section className="rounded-xl border p-4">
+            {/* <section className="rounded-xl border p-4">
                 <div className="mb-3 flex items-center justify-between">
                     <h3 className="text-lg font-semibold">VIP Levels</h3>
                     <div className="text-sm text-muted-foreground">Current: VIP {vipLevel}</div>
                 </div>
 
-                {/* ≥ md: real table */}
                 <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-sm">
                         <thead className="border-b bg-muted/30">
@@ -353,7 +341,6 @@ export default function VipRequirementsTable() {
                                     <td className="px-3 py-2 font-medium">VIP {req.level}</td>
                                     <td className="px-3 py-2">
                                         {fmtUSD(req.self)}{" "}
-                                        {/*<span className="text-xs text-muted-foreground">({fmtUSDCents(selfStakeCents)})</span>*/}
                                     </td>
                                     <td className="px-3 py-2">
                                         {req.directs > 0 ? `${directs} / ${req.directs}` : "—"}
@@ -391,7 +378,6 @@ export default function VipRequirementsTable() {
                     </table>
                 </div>
 
-                {/* < md: card list */}
                 <div className="md:hidden space-y-3">
                     {VIP_LEVELS.map((req) => {
                         let p: WindowViewWire | undefined = progress;
@@ -438,14 +424,13 @@ export default function VipRequirementsTable() {
                         );
                     })}
                 </div>
-            </section>
+            </section> */}
             <section className="rounded-xl border p-4">
                 <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-lg font-semibold">Redeposit Rewards</h3>
+                    <h3 className="text-lg font-semibold">Referral Rewards</h3>
                     <div className="text-sm text-muted-foreground">Current Team Count: {redeposit?.redeTeamCount ?? 0}</div>
                 </div>
 
-                {/* ≥ md: real table */}
                 <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-sm">
                         <thead className="border-b bg-muted/30">
@@ -476,7 +461,7 @@ export default function VipRequirementsTable() {
 
                             return (
                                 <tr key={req.level} className="border-b last:border-b-0">
-                                    <td className="px-3 py-2 font-medium">VIP {req.level}</td>
+                                    <td className="px-3 py-2 font-medium">Level {req.level}</td>
                                     <td className="px-3 py-2">
                                         {fmtUSD(REDEP_SLEF[req.level-1])}{" "}
                                         {/*<span className="text-xs text-muted-foreground">({fmtUSDCents(selfStakeCents)})</span>*/}

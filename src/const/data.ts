@@ -205,20 +205,20 @@ export const statsBottom = [
 
 export const menuItems = [
   { id: "Home", label: "Home", icon: Home, herf : "/" },
-  {
-    id: "Dashboard",
-    label: "Dashboard",
-    icon: LayoutDashboard,
-    herf : "/dashboard",
-  },
-  {
-    id: "Refer & Earn",
-    label: "Refer & Earn",
-    icon: Gift,
-    herf : "/refer-earn",
-  },
-  { id: "Sell", label: "Sell", icon: ShoppingBag, herf : "/sell" },
-  { id: "Plans", label: "Plans", icon: SquareKanban, herf : "/plans" },
+  // {
+  //   id: "Dashboard",
+  //   label: "Dashboard",
+  //   icon: LayoutDashboard,
+  //   herf : "/dashboard",
+  // },
+  // {
+  //   id: "Refer & Earn",
+  //   label: "Refer & Earn",
+  //   icon: Gift,
+  //   herf : "/refer-earn",
+  // },
+  // { id: "Sell", label: "Sell", icon: ShoppingBag, herf : "/sell" },
+  // { id: "Plans", label: "Plans", icon: SquareKanban, herf : "/plans" },
 
  
 ];
