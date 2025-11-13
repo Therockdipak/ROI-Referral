@@ -116,7 +116,7 @@ const Sidebar = ({
       >
         <div className="p-3 border rounded-lg border-[#cfc8da]">
           <div className="flex items-center space-x-3 justify-center">
-            <span className="text-sm font-bold leading-5">AMAZE</span>
+            <span className="text-sm font-bold leading-5">ABC</span>
           </div>
         </div>
         <nav className="flex-1  py-6">

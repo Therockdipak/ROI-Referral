@@ -32,7 +32,7 @@ const SellComponent = () => {
                 <StatCard
                   title="Total Balance"
                   value={roundWithFormat(data.tokenBalance)}
-                  unit="AMZ"
+                  unit="ABC"
                   icon={<Banknote color="#31487A" />}
                 />
                 <StatCard
@@ -42,7 +42,7 @@ const SellComponent = () => {
                   icon={<Banknote color="#31487A" />}
                 />
                 <StatCard
-                  title="AMZ Price"
+                  title="ABC Price"
                   value={data.priceUSD || '0'}
                   unit="USD"
                   icon={<DollarSign color="#31487A" />}
@@ -122,7 +122,7 @@ const SellComponent = () => {
                         >
                           <option value="" className="!bg-white">
                             <div className="flex items-center text-muted-foreground">
-                              <span className="pr-1.5">AMZ</span>
+                              <span className="pr-1.5">ABC</span>
                               <ChevronDown className="h-4 w-4 opacity-50" color="" />
                             </div>
                           </option>
@@ -154,7 +154,7 @@ const SellComponent = () => {
                           >
                             <option value="amz">
                               <div className="flex items-center text-muted-foreground">
-                                <span className="">AMZ</span>
+                                <span className="">ABC</span>
                                 <ChevronDown className="h-4 w-4 opacity-50" />
                               </div>
                             </option>
@@ -181,7 +181,7 @@ const SellComponent = () => {
                           >
                             <option value="amz">
                               <div className="flex justify-between w-full items-center text-muted-foreground">
-                                <span className="">AMZ</span>
+                                <span className="">ABC</span>
                                 <ChevronDown className="h-4 w-4 opacity-50" />
                               </div>
                             </option>
@@ -210,7 +210,7 @@ const SellComponent = () => {
                     </div>
                   </form>
                   <p className="text-xs text-gray-500 mt-2 italic">
-                    {amountIn} AMZ = ${(amountIn * Number(data.priceUSD) * 0.8)} USDT
+                    {amountIn} ABC = ${(amountIn * Number(data.priceUSD) * 0.8)} USDT
                   </p>
                 </div>
               </div>

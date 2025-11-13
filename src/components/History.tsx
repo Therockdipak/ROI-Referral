@@ -226,7 +226,7 @@ export default function HistoryTabs({onlyShow}: {onlyShow?: TabKey}) {
                             <tr className="text-left">
                                 <th className="px-3 py-2">Time</th>
                                 <th className="px-3 py-2">Amount (USD)</th>
-                                <th className="px-3 py-2">Amount (AMZ)</th>
+                                <th className="px-3 py-2">Amount (ABC)</th>
                                 <th className="px-3 py-2">Periods</th>
                                 <th className="px-3 py-2">Price ($/token)</th>
                             </tr>

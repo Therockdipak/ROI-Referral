@@ -75,19 +75,26 @@ export default function WithdrawStatsCard() {
     return (
         <section className="rounded-xl border p-4 space-y-4">
             <div className="flex items-center justify-between gap-3">
-                <h3 className="text-lg font-semibold">Withdraw Rewards</h3>
+                <h3 className="text-lg font-semibold">Withdrawals</h3>
                 <div className="flex items-center justify-center gap-2">
                     <button
                         onClick={() => actions.refetch()}
-                        className="text-sm px-3 py-1 border rounded disabled:opacity-60"
+                        className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
                         disabled={actions.loading.claimReferral || disableAll}
                     >
                         Refresh
                     </button>
                     <button
+                        onClick={() => actions.refetch()}
+                        className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
+                        disabled={actions.loading.claimReferral || disableAll}
+                    >
+                        Boost
+                    </button>
+                    <button
                         disabled={!canClaim || disableAll || loading}
                         onClick={onClaim}
-                        className="px-4 py-2 rounded-md border disabled:opacity-60"
+                        className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
                     >
                         {loading ? "Claiming…" : cd.due ? "Withdraw Tokens" : "Claim locked"}
                     </button>

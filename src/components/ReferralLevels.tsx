@@ -1,6 +1,8 @@
+import { useProtocol } from "@/contexts/ProtocolContext";
 import { useMemo } from "react";
 
 const ReferralLevals = () => {
+   const { data, actions } = useProtocol();
   const numUSDCents = (c?: bigint) => Number(c ?? 0n) / 100;
   const VIP_LEVELS = useMemo(() => {
     return [
@@ -67,59 +69,101 @@ const ReferralLevals = () => {
     ];
   }, []);
   return (
-    <section className="rounded-xl border p-4">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Referral Levels</h3>
-        {/* <div className="text-sm text-muted-foreground">
+    <>
+      {/* Referral */}
+      <section className="rounded-xl border p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-semibold">Referral</h3>
+          {/*<button*/}
+          {/*    disabled={loading.claimReferral || disableAll || !canClaimReferral}*/}
+          {/*    onClick={() => {*/}
+          {/*      const confirmed = confirm(`You will receive ${Number(formatOrDash(data.referral?.availableReferralTokens)) / Number(data.priceUSD)} AMZ, do you wish to continue?`)*/}
+          {/*      if(confirmed) {*/}
+          {/*        actions.claimReferral()*/}
+          {/*      }*/}
+          {/*    }}*/}
+          {/*    className="px-4 py-2 rounded-md border"*/}
+          {/*>*/}
+          {/*  {loading.claimReferral ? "Claiming…" : canClaimReferral ? "Claim Referral" : "Nothing to claim"}*/}
+          {/*</button>*/}
+        </div>
+        <div className="grid md:grid-cols-4 gap-4 mt-4">
+          <InfoTile
+            label="Referral Rewards Received"
+            value={`${fmtUSDc(data.referral?.availableReferralUSDCents)}`}
+          />
+          {/*<InfoTile label="Available (USD est.)" value={fmtUSDc(data.referral?.availableReferralUSDCents)} />*/}
+          <InfoTile
+            label="Direct Referrals"
+            value={String(data.referral?.directReferrals ?? "—")}
+          />
+          <InfoTile
+            label="Your Team Members"
+            value={String(data.referral?.teamMembers ?? "—")}
+          />
+          <InfoTile
+            label="Team Deposits"
+            value={fmtUSDc(data.referral?.teamDepositsCents)}
+          />
+          {/* <InfoTile label="Fast Track Achieved" value={`${data.referral?.unlocked ? 'Yes' : 'No'}`} /> */}
+          {/* <InfoTile label="Fast Track Directs" value={`${data.referral?.directsInWindow || 0}`} /> */}
+          {/*<InfoTile label="Fast Track Achieved" value={`${data.referral?.unlocked ? 'Yes' : 'No'}`} />*/}
+          {/* <InfoTile label="Fast Track Started At" value={fmtTs(data.referral?.windowStart)} /> */}
+          {/* <InfoTile label="Fast Track End/s At" value={fmtTs(data.referral?.windowEnd)} /> */}
+        </div>
+      </section>
+      <section className="rounded-xl border p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="text-lg font-semibold">Referral Levels</h3>
+          {/* <div className="text-sm text-muted-foreground">
           Current: VIP {""}
         </div> */}
-      </div>
+        </div>
 
-      {/* ≥ md: real table */}
-      <div className="hidden md:block overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="border-b bg-muted/30">
-            <tr className="text-left">
-              <th className="px-3 py-2">Level</th>
-              <th className="px-3 py-2">Self Stake</th>
+        {/* ≥ md: real table */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="border-b bg-muted/30">
+              <tr className="text-left">
+                <th className="px-3 py-2">Level</th>
+                <th className="px-3 py-2">Self Stake</th>
 
-              <th className="px-3 py-2">Eligible</th>
-              <th className="px-3 py-2">One-Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            {VIP_LEVELS.map((req) => {
-              return (
-                <tr key={req.level} className="border-b last:border-b-0">
-                  <td className="px-3 py-2 font-medium">Levels {req.level}</td>
-                  <td className="px-3 py-2">
-                    US${(req.self)}{" "}
-                  </td>
-                 
-                  <td className="px-3 py-2">
-                    <span
-                      className={`inline-flex rounded px-2 py-0.5 text-xs`}
-                    >{req.eligible}
-                    </span>
-                  </td>
-                  <td className="px-3 py-2">
-                    <span
-                      className={`inline-flex capitalize bg-foreground text-white rounded px-2 py-0.5 text-xs `}
-                    >
+                <th className="px-3 py-2">Eligible</th>
+                <th className="px-3 py-2">One-Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VIP_LEVELS.map((req) => {
+                return (
+                  <tr key={req.level} className="border-b last:border-b-0">
+                    <td className="px-3 py-2 font-medium">
+                      Levels {req.level}
+                    </td>
+                    <td className="px-3 py-2">US${req.self} </td>
+
+                    <td className="px-3 py-2">
+                      <span
+                        className={`inline-flex rounded px-2 py-0.5 text-xs`}
+                      >
+                        {req.eligible}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2">
+                      <span
+                        className={`inline-flex capitalize bg-foreground text-white rounded px-2 py-0.5 text-xs `}
+                      >
                         {req.oneTime}
-                    </span>
-                  </td>
-                 
-                 
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
 
-      {/* < md: card list */}
-      {/* <div className="md:hidden space-y-3">
+        {/* < md: card list */}
+        {/* <div className="md:hidden space-y-3">
         {VIP_LEVELS.map((req) => {
           let p: WindowViewWire | undefined = progress;
           if (Number(progress?.level || 0n) != req.level) p = undefined;
@@ -195,7 +239,23 @@ const ReferralLevals = () => {
           );
         })}
       </div> */}
-    </section>
+      </section>
+    </>
   );
 };
 export default ReferralLevals;
+
+function InfoTile({ label, value }: { label: string; value: React.ReactNode }) {
+    return (
+        <div className="rounded-lg border p-3">
+            <div className="text-xs text-muted-foreground">{label}</div>
+            <div className="text-sm font-medium mt-1">{value}</div>
+        </div>
+    );
+}
+function fmtUSDc(cents?: bigint | number) {
+  if (cents === undefined) return "-";
+  const c = typeof cents === "number" ? BigInt(cents) : cents;
+  const s = (Number(c) / 100).toFixed(2);
+  return `$${s}`;
+}

@@ -46,13 +46,13 @@ const BuyWidget: React.FC<BuyWidgetProps> = ({ className = "" }) => {
 
   return (
     <div
-      className={`${className} text-white rounded-3xl justify-around border p-4 relative overflow-hidden rounded-lg text-white`}
+      className={`${className} text-white rounded-3xl justify-around border p-8 relative overflow-hidden rounded-lg text-white`}
     >
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[250px] pointer-events-none" />
 
       <div className="flex flex-col gap-4">
         <div className="flex justify-between text-black items-center">
-          <p className="text-xl">You pay</p>
+          <p className="text-xl">Join Now</p>
           <p className="">USDT</p>
         </div>
 

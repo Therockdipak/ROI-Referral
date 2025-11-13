@@ -49,12 +49,12 @@ async function addTokenToWallet(opts: {
 // Data
 const CONTRACTS = [
   {
-    title: "AMZ Token",
+    title: "ABC Token",
     address: "0x240c54c51E359aDc86458ec6aa69ceDEDfEdfCd5" as const,
     scanUrl:
       "https://polygonscan.com/address/0x240c54c51E359aDc86458ec6aa69ceDEDfEdfCd5",
     canAddToWallet: true,
-    token: { symbol: "AMZ", decimals: 18, image: undefined },
+    token: { symbol: "ABC", decimals: 18, image: undefined },
   },
   {
     title: "USDT Token",
