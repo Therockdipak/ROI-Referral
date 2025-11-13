@@ -97,9 +97,9 @@ export default function WithdrawStatsCard() {
             {/* Stats grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <Tile label="Withdraw Available (USD)" value={fmtUSDc(withdraw?.availableWithdraw)} />
-                <Tile label="Withdraw Available (AMZ)" value={fmtTok(withdraw?.availableWithdrawTokens)} />
+                <Tile label="Withdraw Available (ABC)" value={fmtTok(withdraw?.availableWithdrawTokens)} />
                 <Tile label="Total Withdrawn (USD)" value={fmtUSDc(withdraw?.totalWithdrawn)} />
-                <Tile label="Total Withdrawn (AMZ)" value={fmtTok(withdraw?.totalTokensWithdrawn)} />
+                <Tile label="Total Withdrawn (ABC)" value={fmtTok(withdraw?.totalTokensWithdrawn)} />
             </div>
 
             {/* Timing / countdown */}

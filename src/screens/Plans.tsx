@@ -8,6 +8,8 @@ import Countdown, {ClaimCountdown} from "@/components/Countdown";
 import VipRequirementsTable from "@/screens/VIP";
 import HistoryPanel from "@/components/History";
 import WithdrawStatsCard from "@/components/WithdrawStatsCard";
+import CoinSalesCard from "@/components/CoinSaleCard";
+import ReferralLevals from "@/components/ReferralLevels";
 
 type Plan = {
   name: string;
@@ -30,7 +32,7 @@ const plans: Plan[] = [
   },
   {
     name: "Plan 2",
-    baseDeposit: 200,
+    baseDeposit: 500,
     stepReward: 25,
     topUps: [
       { step: 5, amount: "100" },
@@ -41,7 +43,7 @@ const plans: Plan[] = [
   },
   {
     name: "Plan 3",
-    baseDeposit: 400,
+    baseDeposit: 1000,
     stepReward: 50,
     topUps: [
       { step: 5, amount: "200" },
@@ -49,46 +51,46 @@ const plans: Plan[] = [
       { step: 12, amount: "400" },
     ],
   },
-  {
-    name: "Plan 4",
-    baseDeposit: 800,
-    stepReward: 100,
-    topUps: [
-      { step: 5, amount: "400" },
-      { step: 9, amount: "200" },
-      { step: 12, amount: "800" },
-    ],
-  },
-  {
-    name: "Plan 5",
-    baseDeposit: 1600,
-    stepReward: 200,
-    topUps: [
-      { step: 5, amount: "800" },
-      { step: 9, amount: "400" },
-      { step: 12, amount: "1600" },
-    ],
-  },
-  {
-    name: "Plan 6",
-    baseDeposit: 3200,
-    stepReward: 400,
-    topUps: [
-      { step: 5, amount: "1600" },
-      { step: 9, amount: "800" },
-      { step: 12, amount: "3200" },
-    ],
-  },
-  {
-    name: "Plan 7",
-    baseDeposit: 6400,
-    stepReward: 800,
-    topUps: [
-      { step: 5, amount: "3200" },
-      { step: 9, amount: "1600" },
-      { step: 12, amount: "6400" },
-    ],
-  },
+  // {
+  //   name: "Plan 4",
+  //   baseDeposit: 800,
+  //   stepReward: 100,
+  //   topUps: [
+  //     { step: 5, amount: "400" },
+  //     { step: 9, amount: "200" },
+  //     { step: 12, amount: "800" },
+  //   ],
+  // },
+  // {
+  //   name: "Plan 5",
+  //   baseDeposit: 1600,
+  //   stepReward: 200,
+  //   topUps: [
+  //     { step: 5, amount: "800" },
+  //     { step: 9, amount: "400" },
+  //     { step: 12, amount: "1600" },
+  //   ],
+  // },
+  // {
+  //   name: "Plan 6",
+  //   baseDeposit: 3200,
+  //   stepReward: 400,
+  //   topUps: [
+  //     { step: 5, amount: "1600" },
+  //     { step: 9, amount: "800" },
+  //     { step: 12, amount: "3200" },
+  //   ],
+  // },
+  // {
+  //   name: "Plan 7",
+  //   baseDeposit: 6400,
+  //   stepReward: 800,
+  //   topUps: [
+  //     { step: 5, amount: "3200" },
+  //     { step: 9, amount: "1600" },
+  //     { step: 12, amount: "6400" },
+  //   ],
+  // },
 ];
 
 function fmtUSDc(cents?: bigint | number) {
@@ -190,7 +192,7 @@ export default function PlansAndActions() {
             <div className="text-2xl font-semibold">{data.usdtBalanceFmt ?? "—"}</div>
           </div>
           <div className="rounded-xl border p-4">
-            <div className="text-sm text-muted-foreground">Price</div>
+            <div className="text-sm text-muted-foreground">Current ROI</div>
             <div className="text-2xl font-semibold">{data.priceUSD ?? "—"}</div>
             <div className="text-sm font-semibold">${data.contractUsdtBalanceFmt} | {data.contractTokenBalanceFmt} AMZ</div>
           </div>
@@ -302,7 +304,7 @@ export default function PlansAndActions() {
         {(
             <section>
               <h2 className="text-lg font-semibold mb-3">Stake or Upgrade</h2>
-              <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid md:grid-cols-3 gap-4">
                 {plans.map((plan, idx) => (
                     <div
                         key={idx}
@@ -327,7 +329,7 @@ export default function PlansAndActions() {
                         {/* Shows 1.5x for base (your contract takes +50% USDT on base) */}
                         <p className="text-4xl font-bold">
                           {/*${plan.baseDeposit + plan.baseDeposit / 2}*/}
-                          ${plan.baseDeposit + (10)}
+                          ${plan.baseDeposit}
                         </p>
                         <p className="text-sm">Base Deposit</p>
 
@@ -347,7 +349,7 @@ export default function PlansAndActions() {
                           Select Plan
                         </button>
 
-                        <div className="border my-4" />
+                        {/* <div className="border my-4" />
                         <p className="text-sm">Each Step Reward</p>
                         <h4 className="text-2xl font-semibold">${plan.stepReward}</h4>
                         <p className="mt-4 text-sm">Top-Up Requirements</p>
@@ -359,7 +361,7 @@ export default function PlansAndActions() {
                                 <h4 className="text-lg font-semibold">{top.amount}</h4>
                               </div>
                           ))}
-                        </div>
+                        </div> */}
                       </div>
                     </div>
                 ))}
@@ -367,7 +369,7 @@ export default function PlansAndActions() {
             </section>
         )}
         {/* Staking Rewards */}
-        <section className="rounded-xl border p-4">
+        {/* <section className="rounded-xl border p-4">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold">LP Claim</h3>
             <button
@@ -380,7 +382,6 @@ export default function PlansAndActions() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4 mt-4">
-            {/* Base */}
             <TrancheCard
                 title="Base"
                 tranche={data.user?.baseTranche}
@@ -390,7 +391,6 @@ export default function PlansAndActions() {
                 onClaim={() => actions.claimPhase(0)}
                 loading={loading.claimPhase}
             />
-            {/* Half */}
             <TrancheCard
                 title="Half"
                 tranche={data.user?.halfTranche}
@@ -400,7 +400,6 @@ export default function PlansAndActions() {
                 onClaim={() => actions.claimPhase(1)}
                 loading={loading.claimPhase}
             />
-            {/* Quarter */}
             <TrancheCard
                 title="Quarter"
                 tranche={data.user?.quarterTranche}
@@ -416,11 +415,14 @@ export default function PlansAndActions() {
             <span className="font-medium">Total Pending:</span>{" "}
             {data.pending?.total !== undefined ? `$${roundWithFormat(data.pending.total * (data.priceCents || 0n) / BigInt(10**18))}` : "—"}
           </div>
-        </section>
+        </section> */}
+        <CoinSalesCard/>
         <WithdrawStatsCard />
         <HistoryPanel />
-
+        
+        <ReferralLevals/>
         <VipRequirementsTable />
+
       </div>
   );
 }
