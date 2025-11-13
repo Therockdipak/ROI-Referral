@@ -35,30 +35,6 @@ const CoinSalesCard: React.FC<CoinSalesCardProps> = ({ barRef, isVisible }) => {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
       <div className="flex flex-col gap-8.5">
         <BuyWidget className="h-min" />
-
-        <div className="flex flex-col gap-8 border rounded-lg p-4">
-          <ul className=" mb-6 text-sm w-full text-black">
-            <li className="font-medium text-lg flex justify-between">
-              Level 1: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 2: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 3: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 4: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 5: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 6 to 10:{" "}
-              <span>5% commission each(one time payment $50)</span>
-            </li>
-          </ul>
-        </div>
       </div>
       <div className="space-y-4">
         <div className="border text-card-foreground referral-link-generator bg-background shadow-sm rounded-lg">
@@ -107,7 +83,7 @@ const CoinSalesCard: React.FC<CoinSalesCardProps> = ({ barRef, isVisible }) => {
                 <p className="mb-2 text-sm text-black">
                   Levels unlock with direct referrals, and rewards are
                   distributed on each deposit/top-ups, commissions are
-                  calculated in USDT and credited in AMZ. (conversion rates are
+                  calculated in USDT and credited in ABC. (conversion rates are
                   calculated at the time of withdrawal)
                 </p>
               </div>

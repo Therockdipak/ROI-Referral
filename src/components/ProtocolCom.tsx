@@ -8,7 +8,7 @@ const ProtocolHeader = () => {
   return (
     <div className="flex pl-8 py-2 mb-2 relative overflow-hidden md:shadow-xl border h-[300px] border-l-0 border-r-0 border-t-0 border-[#cfc8da] items-center justify-between">
       <div>
-        <h1 className="text-5xl font-bold mb-2 text-[#192338]">Amaze Protocol</h1>
+        <h1 className="text-5xl font-bold mb-2 text-[#192338]">ABC Protocol</h1>
         <p className="font-bold text-lg text-sidebar-foreground mb-6">
           Of the Public, For The Public
         </p>

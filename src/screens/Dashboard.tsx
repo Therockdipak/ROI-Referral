@@ -12,10 +12,10 @@ const DashboardComponent = () => {
             {/* Header */}
             <div className="flex flex-col space-y-1.5 p-6">
               <h1 className="text-2xl font-bold text-[#1A1A1A]">
-                Start Earning with AmazeProtocol!
+                Start Earning with ABCProtocol!
               </h1>
               <p className="text-sm mt-2 text-foreground">
-                Deposit USDT today and unlock up to 150% rewards in AMZ.
+                Deposit USDT today and unlock up to 150% rewards in ABC.
               </p>
             </div>
 

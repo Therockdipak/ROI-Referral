@@ -15,7 +15,7 @@ const Header = ({onToggleSidebar}: HeaderProps) => {
         <FiSidebar size={18} className="cursor-pointer" />
       </div>
       <div className="flex gap-2 items-center justify-between w-full">
-        <p className="text-[#000] text-2xl font-bold leading-3">Amaze</p>
+        <p className="text-[#000] text-2xl font-bold leading-3">ABC</p>
         {/*<p className="text-[#666] font-medium italic text-xs leading-3">Price ${data.priceUSD}</p>*/}
         {/*<button className="px-4 py-2 flex items-center text-sm text-foreground font-semibold rounded-lg border !border-border-sec leading-5">*/}
         {/*  Connect Wallet*/}
