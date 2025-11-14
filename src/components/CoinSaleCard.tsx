@@ -77,51 +77,62 @@ const CoinSalesCard: React.FC<CoinSalesCardProps> = ({ barRef, isVisible }) => {
             <div className="flex flex-col gap-2">
               <div className="flex flex-col gap-1">
                 <h3 className="text-base font-semibold text-black">
-                  <span className="mr-2 font-medium">🔔</span>Reward
-                  Distribution
+                  <span className="font-medium">💎</span> Reward Distribution
                 </h3>
-                <p className="mb-2 text-sm text-black">
-                  Levels unlock with direct referrals, and rewards are
-                  distributed on each deposit/top-ups, commissions are
-                  calculated in USDT and credited in ABC. (conversion rates are
-                  calculated at the time of withdrawal)
+                <p className="mb-2 ml-4 text-sm text-black">
+                  <li>
+                    Unlock levels through direct referrals and earn commissions
+                    whenever your referrals make a deposit or top-up.
+                  </li>{" "}
+                  <li>
+                    All commissions are calculated in USDT and credited in AMZ.
+                  </li>
+                  <li>Conversion rates apply at the time of withdrawal.</li>
                 </p>
               </div>
 
               <div className="flex flex-col gap-1">
                 <h3 className="text-base font-semibold text-black">
-                  <span className="mr-2">🔔</span>Withdrawal Rules
+                  <span className="">💰</span>Withdrawal Rules
                 </h3>
-                <p className="mb-2 text-sm text-black">
-                  A user can withdraw up to 2× their joining amount per day.
-                  Example: If joined with $50 → can withdraw up to $100 per day.
-                  • 10% deduction is applied to all withdrawals (like an admin
-                  or processing fee).
+                <p className="mb-2 ml-4 text-sm text-black">
+                  <li>
+                    You can withdraw up to 2× your joining amount per day.
+                  </li>
+                  Example: Joined with $50 → can withdraw up to $100 per day.
                 </p>
               </div>
               <div className="flex flex-col gap-1">
                 <h3 className="text-base font-semibold text-black">
-                  <span className="mr-2">🔔</span>Booster Rules
+                  <span className="">⚡</span>Booster Rules
                 </h3>
-                <p className="text-sm">
-                  If a user boosts with extra funds ($100, $500, or $1000):
+                <p className="ml-4">
+                  Want to increase your withdrawal limit? Use a Booster!
                 </p>
-                <p>Their withdrawal limit increases by the same amount.</p>
-                <p className="text-sm">
-                  The boosted amount is credited as “Booster Fund” into the
-                  contract (it’s not withdrawable, but increases withdrawal
-                  capacity).
+                <p className="text-sm ml-4">
+                  <li>
+                    Add extra funds ($100, $500, or $1000) as a Booster Fund.
+                  </li>
+                  <li>
+                    The booster amount increases your daily withdrawal limit by
+                    the same amount.
+                  </li>
+                  <li>
+                    Note: Booster funds are non-withdrawable, but they boost
+                    your withdrawal capacity.
+                  </li>
                 </p>
-                <p className="text-sm">
+                <p className="ml-4">
                   {" "}
-                  Example: If someone joined with $50 and boosts with $500 →
-                  Their new daily withdrawal cap = (2×50) + 500 = $600 per day.
+                  Example: Joined with $50 + Boosted with $500 → Daily
+                  withdrawal limit = (2×50) + 500 = $600/day
                 </p>
               </div>
 
-              <p className="mb-2 text-xs italic text-pastel-dark">
-                *Unlock levels with direct referrals and earn commissions on
-                each deposit/top-up of your referrals. Check docs for more info
+              <p className="mb-2 text-xs ml-4 italic text-pastel-dark">
+                🚀 Referral Levels Invite others, unlock levels, and earn
+                commissions on every deposit or top-up made by your team. (See
+                the full documentation for detailed level rewards.)
               </p>
             </div>
           </div>

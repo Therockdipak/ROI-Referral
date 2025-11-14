@@ -6,12 +6,12 @@ import {Address, erc20Abi, getAddress} from "viem";
 
 import {contracts, DEFAULT_REFERRER} from "@/blockchain/contracts";
 
-import {
-    amzTokenAbi as mainAbi,
-    treasuryAbi,
-    useReadTreasuryGetBeneficiaries,
-    vipModuleAbi
-} from "@/blockchain/generated";
+// import {
+//     amzTokenAbi as mainAbi,
+//     treasuryAbi,
+//     useReadTreasuryGetBeneficiaries,
+//     vipModuleAbi
+// } from "@/blockchain/generated";
 import {toast} from "react-hot-toast";
 import {getQueryVar} from "@/blockchain/query";
 import {roundWithFormat} from "@/blockchain/roundsNumber";

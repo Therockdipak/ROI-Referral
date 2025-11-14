@@ -1,22 +1,6 @@
 [
   {
-    "inputs": [
-      {
-        "internalType": "string",
-        "name": "n",
-        "type": "string"
-      },
-      {
-        "internalType": "string",
-        "name": "s",
-        "type": "string"
-      },
-      {
-        "internalType": "uint8",
-        "name": "decs",
-        "type": "uint8"
-      }
-    ],
+    "inputs": [],
     "stateMutability": "nonpayable",
     "type": "constructor"
   },
