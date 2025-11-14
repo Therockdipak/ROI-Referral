@@ -1,5 +1,4 @@
 {
-  "Protocol#Treasury": "0xa15722E709139Cc8C3637f41900b3D6fCfc86F9D",
-  "Protocol#AMZToken": "0x58cEDb47186bA23926D6C954263b5FDfe5566e0c",
-  "Protocol#VIPModule": "0x40D9D29f6233f9c34794e9542194a43De5DaCf5B"
+  "ROIReferralTestnetDeployment#USDT_Token": "0x7635212F16519783cFC1f1AF85013B4c0fD597F2",
+  "ROIReferralTestnetDeployment#ROIReferral_Contract": "0x09CbE5029fb3adb9E87e8caab31eB3f4a782ee9A"
 }
