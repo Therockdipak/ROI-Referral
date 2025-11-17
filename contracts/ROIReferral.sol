@@ -53,8 +53,17 @@ contract ROIReferral is Ownable, ReentrancyGuard {
     }
  
     mapping(address => User) public users;
+
+    // frontend-friendly tracking
+    mapping(address => uint256) public totalWithdrawn;    // gross amounts withdrawn via withdrawUSDT (before fee)
+    mapping(address => uint256) public lastClaimAmount;
+    mapping(address => uint256) public lastClaimTime;
+
+    // referral business & structure
     mapping(address => uint256[LEVELS]) public referralBusiness; // total business volume per level
- 
+    mapping(address => address[]) public directs;                // direct referrals list
+    mapping(address => uint256) public teamCount;               // total team members count (propagates up)
+
     // events
     event Joined(address indexed user, uint256 usdtAmount, address indexed referrer);
     event ReferralCredited(address indexed from, address indexed to, uint8 level, uint256 usdtAmount);
@@ -123,10 +132,21 @@ function joinPlan(address referrer, uint256 usdtAmount) external notPaused nonRe
     // Distribute referral & record business
     _distributeReferral(msg.sender, usdtAmount, finalReferrer);
     _recordBusiness(msg.sender, usdtAmount, finalReferrer);
+
+    // --- Update direct referrals & team counts ---
+    if (finalReferrer != address(0)) {
+        directs[finalReferrer].push(msg.sender);
+
+        // increment teamCount for referrer and all ancestors (up to 25), so team size reflects full downline additions
+        address walk = finalReferrer;
+        for (uint256 i = 0; i < 25 && walk != address(0); i++) {
+            teamCount[walk] += 1;
+            walk = users[walk].referrer;
+        }
+    }
  
     emit Joined(msg.sender, usdtAmount, finalReferrer);
 }
- 
  
     // ---------------- Referral distribution ----------------
  
@@ -200,6 +220,7 @@ function _recordBusiness(address /*newUser*/, uint256 usdtAmount, address referr
         return amount;
     }
  
+    // claimROI: original behaviour = credit user's usdtBalance (so user withdraws via withdrawUSDT)
     function claimROI() external notPaused nonReentrant {
         User storage u = users[msg.sender];
         require(u.joinAmountUSDT > 0, "not joined");
@@ -207,9 +228,14 @@ function _recordBusiness(address /*newUser*/, uint256 usdtAmount, address referr
         uint256 amount = pendingROI(msg.sender);
         require(amount > 0, "no ROI");
  
+        // Bookkeeping (original logic)
         u.roiPaidUSDT += amount;
         u.lastRoiCalc = block.timestamp;
         u.usdtBalance += amount;
+ 
+        // --- NEW: store last claim details for frontend convenience ---
+        lastClaimAmount[msg.sender] = amount;
+        lastClaimTime[msg.sender] = block.timestamp;
  
         emit RoiClaimed(msg.sender, amount);
     }
@@ -234,8 +260,12 @@ function _recordBusiness(address /*newUser*/, uint256 usdtAmount, address referr
         u.usdtBalance -= amount;
         u.dailyWithdrawn += amount;
  
+        // Transfer fee to owner and remaining to user
         usdtToken.safeTransfer(owner(), fee);
         usdtToken.safeTransfer(msg.sender, afterFee);
+
+        // --- NEW: update totalWithdrawn mapping (gross amount requested) ---
+        totalWithdrawn[msg.sender] += amount;
  
         emit Withdrawn(msg.sender, amount, fee, afterFee);
     }
@@ -246,7 +276,6 @@ function _recordBusiness(address /*newUser*/, uint256 usdtAmount, address referr
             u.lastWithdrawDay = block.timestamp;
         }
     }
- 
  
     function _workingDaysSince(uint256 from, uint256 to) internal pure returns (uint256) {
         if (to <= from) return 0;
@@ -313,10 +342,49 @@ function _recordBusiness(address /*newUser*/, uint256 usdtAmount, address referr
         lastWithdrawDay = u.lastWithdrawDay;
         pendingRoi = pendingROI(addr);
     }
- 
+
+    /// frontend helpers
+    function nextClaimable(address userAddr) external view returns (uint256) {
+        return pendingROI(userAddr);
+    }
+
+    /// approximate next claim time (simple): lastRoiCalc + 1 day (frontend can display "Next claim in")
+    function nextClaimTime(address userAddr) external view returns (uint256) {
+        User storage u = users[userAddr];
+        if (u.joinAmountUSDT == 0) return 0;
+        // If there's pending already, return current timestamp (0 indicates available now)
+        if (pendingROI(userAddr) > 0) return block.timestamp;
+        return u.lastRoiCalc + 1 days;
+    }
+
+    function withdrawableUSDT(address userAddr) external view returns (uint256) {
+        return users[userAddr].usdtBalance;
+    }
+
+    function dailyWithdrawLimit(address userAddr) external view returns (uint256) {
+        User storage u = users[userAddr];
+        return (u.joinAmountUSDT * DOUBLE_MULTIPLIER) + u.boosterUSDT;
+    }
+
+    function levelEligibility(address userAddr) external view returns (bool[LEVELS] memory) {
+        bool[LEVELS] memory eligible;
+        User storage u = users[userAddr];
+        for (uint8 i = 0; i < uint8(LEVELS); i++) {
+            if (i < 5) eligible[i] = true;
+            else eligible[i] = u.levelBoosted;
+        }
+        return eligible;
+    }
+
+    function getDirects(address userAddr) external view returns (address[] memory) {
+        return directs[userAddr];
+    }
+
+    function getTeamCount(address userAddr) external view returns (uint256) {
+        return teamCount[userAddr];
+    }
+
     function getReferralBusiness(address user) external view returns (uint256[LEVELS] memory) {
         return referralBusiness[user];
     }
 }
- 
- 
