@@ -33,12 +33,36 @@ const CoinSalesCard: React.FC<CoinSalesCardProps> = ({ barRef, isVisible }) => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-      <div className="flex flex-col gap-8.5">
+      <div className="flex flex-col gap-3">
         <BuyWidget className="h-min" />
+        <div className="flex flex-col gap-8 border rounded-lg p-4 mt-4">
+          <ul className="mb-6 text-sm w-full text-black">
+            <h1 className="text-xl font-semibold">Referral Levels</h1>
+            <li className="font-medium text-lg flex justify-between">
+              Level 1: <span>5% commission</span>
+            </li>
+            <li className="font-medium text-lg flex justify-between">
+              Level 2: <span>5% commission</span>
+            </li>
+            <li className="font-medium text-lg flex justify-between">
+              Level 3: <span>5% commission</span>
+            </li>
+            <li className="font-medium text-lg flex justify-between">
+              Level 4: <span>5% commission</span>
+            </li>
+            <li className="font-medium text-lg flex justify-between">
+              Level 5: <span>5% commission</span>
+            </li>
+            <li className="font-medium text-lg flex justify-between">
+              Level 6 to 10:{" "}
+              <span>5% commission each (one time payment $50)</span>
+            </li>
+          </ul>
+        </div>
       </div>
       <div className="space-y-4">
         <div className="border text-card-foreground referral-link-generator bg-background shadow-sm rounded-lg">
-          <div className="flex justify-between space-y-1.5 p-6">
+          <div className="flex flex-col xl:flex-row justify-between space-y-1.5 p-6">
             <div className="tracking-tight text-2xl font-semibold text-black">
               Referral Mechanics 🍺
             </div>
@@ -62,7 +86,7 @@ const CoinSalesCard: React.FC<CoinSalesCardProps> = ({ barRef, isVisible }) => {
                     viewBox="0 0 16 16"
                   >
                     <path
-                      fill-rule="evenodd"
+                      // fill-rule="evenodd"
                       d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"
                     />
                   </svg>

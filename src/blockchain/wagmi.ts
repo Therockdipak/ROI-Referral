@@ -8,7 +8,7 @@ import {
 
 export const config = getDefaultConfig({
     appName: 'App',
-    projectId: 'YOUR_PROJECT_ID',
+    projectId: 'f5f83f4a661c87ac62ff53bbb3f6e652',
     chains: [
         // bsc,
         bscTestnet,

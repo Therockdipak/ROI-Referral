@@ -1044,9 +1044,50 @@ export const roiReferralAbi = [
   },
   {
     type: 'function',
+    inputs: [{ name: 'userAddr', internalType: 'address', type: 'address' }],
+    name: 'dailyWithdrawLimit',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: '', internalType: 'address', type: 'address' },
+      { name: '', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'directs',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'userAddr', internalType: 'address', type: 'address' },
+      { name: 'currentLevel', internalType: 'uint8', type: 'uint8' },
+    ],
+    name: 'getBusinessTillCurrentLevel',
+    outputs: [{ name: 'total', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'userAddr', internalType: 'address', type: 'address' }],
+    name: 'getDirects',
+    outputs: [{ name: '', internalType: 'address[]', type: 'address[]' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
     inputs: [{ name: 'user', internalType: 'address', type: 'address' }],
     name: 'getReferralBusiness',
     outputs: [{ name: '', internalType: 'uint256[10]', type: 'uint256[10]' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'userAddr', internalType: 'address', type: 'address' }],
+    name: 'getTeamCount',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
@@ -1065,6 +1106,45 @@ export const roiReferralAbi = [
       { name: 'dailyWithdrawn', internalType: 'uint256', type: 'uint256' },
       { name: 'lastWithdrawDay', internalType: 'uint256', type: 'uint256' },
       { name: 'pendingRoi', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'user', internalType: 'address', type: 'address' }],
+    name: 'getUserHistory',
+    outputs: [
+      {
+        name: 'deposits',
+        internalType: 'struct ROIReferral.DepositInfo[]',
+        type: 'tuple[]',
+        components: [
+          { name: 'amount', internalType: 'uint256', type: 'uint256' },
+          { name: 'timestamp', internalType: 'uint256', type: 'uint256' },
+        ],
+      },
+      {
+        name: 'rewards',
+        internalType: 'struct ROIReferral.ReferralRewardInfo[]',
+        type: 'tuple[]',
+        components: [
+          { name: 'from', internalType: 'address', type: 'address' },
+          { name: 'level', internalType: 'uint8', type: 'uint8' },
+          { name: 'amount', internalType: 'uint256', type: 'uint256' },
+          { name: 'timestamp', internalType: 'uint256', type: 'uint256' },
+        ],
+      },
+      {
+        name: 'withdrawals',
+        internalType: 'struct ROIReferral.WithdrawalInfo[]',
+        type: 'tuple[]',
+        components: [
+          { name: 'amount', internalType: 'uint256', type: 'uint256' },
+          { name: 'fee', internalType: 'uint256', type: 'uint256' },
+          { name: 'netAmount', internalType: 'uint256', type: 'uint256' },
+          { name: 'timestamp', internalType: 'uint256', type: 'uint256' },
+        ],
+      },
     ],
     stateMutability: 'view',
   },
@@ -1089,6 +1169,27 @@ export const roiReferralAbi = [
     type: 'function',
     inputs: [{ name: '', internalType: 'address', type: 'address' }],
     name: 'lastClaimTime',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'userAddr', internalType: 'address', type: 'address' }],
+    name: 'levelEligibility',
+    outputs: [{ name: '', internalType: 'bool[10]', type: 'bool[10]' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'userAddr', internalType: 'address', type: 'address' }],
+    name: 'nextClaimTime',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'userAddr', internalType: 'address', type: 'address' }],
+    name: 'nextClaimable',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
@@ -1157,6 +1258,13 @@ export const roiReferralAbi = [
   {
     type: 'function',
     inputs: [{ name: '', internalType: 'address', type: 'address' }],
+    name: 'teamCount',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: '', internalType: 'address', type: 'address' }],
     name: 'totalWithdrawn',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -1191,6 +1299,49 @@ export const roiReferralAbi = [
   },
   {
     type: 'function',
+    inputs: [
+      { name: '', internalType: 'address', type: 'address' },
+      { name: '', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'userDeposits',
+    outputs: [
+      { name: 'amount', internalType: 'uint256', type: 'uint256' },
+      { name: 'timestamp', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: '', internalType: 'address', type: 'address' },
+      { name: '', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'userReferralRewards',
+    outputs: [
+      { name: 'from', internalType: 'address', type: 'address' },
+      { name: 'level', internalType: 'uint8', type: 'uint8' },
+      { name: 'amount', internalType: 'uint256', type: 'uint256' },
+      { name: 'timestamp', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: '', internalType: 'address', type: 'address' },
+      { name: '', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'userWithdrawals',
+    outputs: [
+      { name: 'amount', internalType: 'uint256', type: 'uint256' },
+      { name: 'fee', internalType: 'uint256', type: 'uint256' },
+      { name: 'netAmount', internalType: 'uint256', type: 'uint256' },
+      { name: 'timestamp', internalType: 'uint256', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
     inputs: [{ name: '', internalType: 'address', type: 'address' }],
     name: 'users',
     outputs: [
@@ -1213,6 +1364,13 @@ export const roiReferralAbi = [
     name: 'withdrawUSDT',
     outputs: [],
     stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'userAddr', internalType: 'address', type: 'address' }],
+    name: 'withdrawableUSDT',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
   },
 ] as const
 
@@ -2206,6 +2364,39 @@ export const useReadRoiReferralWithdrawFeeNum =
   })
 
 /**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"dailyWithdrawLimit"`
+ */
+export const useReadRoiReferralDailyWithdrawLimit =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'dailyWithdrawLimit',
+  })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"directs"`
+ */
+export const useReadRoiReferralDirects = /*#__PURE__*/ createUseReadContract({
+  abi: roiReferralAbi,
+  functionName: 'directs',
+})
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"getBusinessTillCurrentLevel"`
+ */
+export const useReadRoiReferralGetBusinessTillCurrentLevel =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'getBusinessTillCurrentLevel',
+  })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"getDirects"`
+ */
+export const useReadRoiReferralGetDirects = /*#__PURE__*/ createUseReadContract(
+  { abi: roiReferralAbi, functionName: 'getDirects' },
+)
+
+/**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"getReferralBusiness"`
  */
 export const useReadRoiReferralGetReferralBusiness =
@@ -2215,12 +2406,30 @@ export const useReadRoiReferralGetReferralBusiness =
   })
 
 /**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"getTeamCount"`
+ */
+export const useReadRoiReferralGetTeamCount =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'getTeamCount',
+  })
+
+/**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"getUser"`
  */
 export const useReadRoiReferralGetUser = /*#__PURE__*/ createUseReadContract({
   abi: roiReferralAbi,
   functionName: 'getUser',
 })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"getUserHistory"`
+ */
+export const useReadRoiReferralGetUserHistory =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'getUserHistory',
+  })
 
 /**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"lastClaimAmount"`
@@ -2238,6 +2447,33 @@ export const useReadRoiReferralLastClaimTime =
   /*#__PURE__*/ createUseReadContract({
     abi: roiReferralAbi,
     functionName: 'lastClaimTime',
+  })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"levelEligibility"`
+ */
+export const useReadRoiReferralLevelEligibility =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'levelEligibility',
+  })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"nextClaimTime"`
+ */
+export const useReadRoiReferralNextClaimTime =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'nextClaimTime',
+  })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"nextClaimable"`
+ */
+export const useReadRoiReferralNextClaimable =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'nextClaimable',
   })
 
 /**
@@ -2273,6 +2509,14 @@ export const useReadRoiReferralReferralBusiness =
   })
 
 /**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"teamCount"`
+ */
+export const useReadRoiReferralTeamCount = /*#__PURE__*/ createUseReadContract({
+  abi: roiReferralAbi,
+  functionName: 'teamCount',
+})
+
+/**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"totalWithdrawn"`
  */
 export const useReadRoiReferralTotalWithdrawn =
@@ -2297,12 +2541,48 @@ export const useReadRoiReferralUsdtToken = /*#__PURE__*/ createUseReadContract({
 })
 
 /**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"userDeposits"`
+ */
+export const useReadRoiReferralUserDeposits =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'userDeposits',
+  })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"userReferralRewards"`
+ */
+export const useReadRoiReferralUserReferralRewards =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'userReferralRewards',
+  })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"userWithdrawals"`
+ */
+export const useReadRoiReferralUserWithdrawals =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'userWithdrawals',
+  })
+
+/**
  * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"users"`
  */
 export const useReadRoiReferralUsers = /*#__PURE__*/ createUseReadContract({
   abi: roiReferralAbi,
   functionName: 'users',
 })
+
+/**
+ * Wraps __{@link useReadContract}__ with `abi` set to __{@link roiReferralAbi}__ and `functionName` set to `"withdrawableUSDT"`
+ */
+export const useReadRoiReferralWithdrawableUsdt =
+  /*#__PURE__*/ createUseReadContract({
+    abi: roiReferralAbi,
+    functionName: 'withdrawableUSDT',
+  })
 
 /**
  * Wraps __{@link useWriteContract}__ with `abi` set to __{@link roiReferralAbi}__
