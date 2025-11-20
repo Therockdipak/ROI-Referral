@@ -39,25 +39,14 @@ const CoinSalesCard: React.FC<CoinSalesCardProps> = ({ barRef, isVisible }) => {
           <ul className="mb-6 text-sm w-full text-black">
             <h1 className="text-xl font-semibold">Referral Levels</h1>
             <li className="font-medium text-lg flex justify-between">
-              Level 1: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 2: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 3: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 4: <span>5% commission</span>
-            </li>
-            <li className="font-medium text-lg flex justify-between">
-              Level 5: <span>5% commission</span>
+              Level 1 to 5: <span>5% commission</span>
             </li>
             <li className="font-medium text-lg flex justify-between">
               Level 6 to 10:{" "}
               <span>5% commission each (one time payment $50)</span>
             </li>
           </ul>
+          <button>Withdraw</button>
         </div>
       </div>
       <div className="space-y-4">

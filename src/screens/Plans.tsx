@@ -65,34 +65,75 @@ export function fmtTs(ts?: bigint) {
   return d.toLocaleString();
 }
 
-
 export default function PlansAndActions() {
-
+  const fmtDate = (ts: number) =>
+    ts
+      ? new Date(ts * 1000).toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true, // <--- THIS MAKES IT 12-HOUR FORMAT
+        })
+      : "—";
   const { data, actions } = useProtocol();
   console.log("data", data);
+
   const usdtReadable = data?.user?.usdtBalance
     ? formatUnits(data.user.usdtBalance, 18)
     : "0";
-  // ----------------- UI -----------------
+    
+  function safeFormatUnits(value?: bigint | string, decimals = 18) {
+    if (value === undefined || value === null) return "0";
+
+    let big: bigint;
+
+    try {
+      big = typeof value === "string" ? BigInt(value) : value;
+    } catch (err) {
+      console.error("Invalid bigint input:", value);
+      return "0";
+    }
+
+    try {
+      return formatUnits(big, decimals);
+    } catch (err) {
+      console.error("formatUnits error:", err);
+      return "0";
+    }
+  }
+
   return (
     <div className="grid gap-2 md:p-6 p-4">
-      {/* Headline & balances */}
       <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="rounded-xl border p-4">
-          <div className="text-sm text-muted-foreground">Withdraw Avaible</div>
-          <div className="text-2xl font-semibold">{data.withdrawable}</div>
+          <div className="text-sm text-muted-foreground">
+            Total Deposited Amount
+          </div>
+          <div className="text-xl font-semibold">
+            {safeFormatUnits(data?.history?.deposits?.[0]?.amount, 18)}
+          </div>
+        </div>
+        <div className="rounded-xl border p-4">
+          <div className="text-sm text-muted-foreground">
+            Available To Withdraw
+          </div>
+          <div className="text-xl font-semibold">{data?.withdrawable}</div>
         </div>
         <div className="rounded-xl border p-4">
           <div className="text-sm text-muted-foreground">USDT Balance</div>
-          <div className="text-2xl font-semibold">{usdtReadable}</div>
+          <div className="text-xl font-semibold">{usdtReadable}</div>
         </div>
         <div className="rounded-xl border p-4">
           <div className="text-sm text-muted-foreground">Current ROI</div>
-          <div className="text-2xl font-semibold">{data.pendingROI}</div>
+          <div className="text-2xl font-semibold">{data?.pendingROI}</div>
         </div>
         <div className="rounded-xl border p-4">
           <div className="text-sm text-muted-foreground">Next Claim In</div>
-          <div className="text-2xl font-semibold">{data.nextClaim}</div>
+          <div className="text-xxl font-semibold">
+            {fmtDate(data.nextClaim ? Number(data?.nextClaim) : 0)}
+          </div>
         </div>
       </section>
       <CoinSalesCard />
@@ -122,11 +163,7 @@ export default function PlansAndActions() {
                 </div>
 
                 <div className="p-4">
-                  {/* Shows 1.5x for base (your contract takes +50% USDT on base) */}
-                  <p className="text-4xl font-bold">
-                    {/*${plan.baseDeposit + plan.baseDeposit / 2}*/}$
-                    {plan.baseDeposit}
-                  </p>
+                  <p className="text-4xl font-bold">{plan.baseDeposit}</p>
                   <p className="text-sm">Base Deposit</p>
 
                   <button
@@ -159,7 +196,7 @@ export default function PlansAndActions() {
       <HistoryPanel />
       <TestBalance />
       <ReferralLevals />
-      <VipRequirementsTable />
+      {/* <VipRequirementsTable /> */}
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useProtocol } from "@/contexts/ProtocolContext";
+import { formatUnits } from "viem";
 
 // ---------- small helpers ----------
 const fmtUSDc = (c?: bigint) =>
@@ -19,9 +20,17 @@ const fmtTok = (x?: bigint) =>
     : (Number(x) / 1e18).toLocaleString(undefined, {
         maximumFractionDigits: 6,
       });
-
-const fmtDate = (s?: bigint) =>
-  !s || s === 0n ? "—" : new Date(Number(s) * 1000).toLocaleString();
+const fmtDate = (ts: number) =>
+  ts
+    ? new Date(ts * 1000).toLocaleString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true, // <--- THIS MAKES IT 12-HOUR FORMAT
+      })
+    : "—";
 
 type Countdown = {
   due: boolean;
@@ -93,24 +102,17 @@ export default function WithdrawStatsCard() {
         <h3 className="text-lg font-semibold">Withdrawals</h3>
         <div className="flex items-center justify-center gap-2">
           <button
-            onClick={() => actions.refresh}
+            onClick={() => actions.refresh()}
             className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
           >
             Refresh
           </button>
+
           <button
-            // onClick={() => actions.buyBooster()}
-            className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
-            // disabled={actions.loading.claimReferral || disableAll}
-          >
-            Boost
-          </button>
-          <button
-            // disabled={!canClaim || disableAll || loading}
-            onClick={() => actions.claimROI}
+            onClick={() => actions.withdrawUSDT}
             className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
           >
-            Claim
+            Withdraw
           </button>
         </div>
       </div>
@@ -121,8 +123,11 @@ export default function WithdrawStatsCard() {
         <Tile label="Last Claimed" value={data.user?.lastClaimAmount} />
         <div className="rounded-lg border p-3">
           <div className="text-xs text-muted-foreground">Next Claim</div>
-          {data.nextClaim}
+          {fmtDate(data.nextClaim ? Number(data?.nextClaim) : 0)}
         </div>
+        <Tile label="Withdrawable" value={data.withdrawable} />
+        <Tile label="Daily Limit" value={formatUnits(data.dailyLimit, 18)} />
+
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>

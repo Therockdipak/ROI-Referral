@@ -41,16 +41,17 @@ export default function HomeLayout({
   };
   return (
     <div className="flex h-screen overflow-hidden">
-      <Sidebar
+      {/* <Sidebar
         activeItem={activeItem}
         onItemClick={setActiveItem}
         isOpen={isSidebarOpen}
         onClose={closeSidebar}
-      />
+      /> */}
       <div
-        className={`relative flex-1 flex overflow-y-auto flex-col ${
-          isSidebarOpen ? "" : "md:-ml-64"
-        }`}
+        className={`relative flex-1 flex overflow-y-auto flex-col 
+          // ${isSidebarOpen ? "" : "md:-ml-64" }
+        `
+      }
       >
         <Header onToggleSidebar={toggleSidebar} />
         <main className="flex-1 ">{children}</main>

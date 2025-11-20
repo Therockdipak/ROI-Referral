@@ -19,6 +19,7 @@ import {
 import { parseUnits } from "viem";
 import ROIReferralJSON from "../../abi/contracts/ROIReferral.sol/ROIReferral.json";
 import { contracts, DEFAULT_REFERRER } from "@/blockchain/contracts";
+import { toast } from "react-hot-toast";
 
 // --------------------------------------------------------
 // Types
@@ -328,41 +329,195 @@ export const ProtocolProvider = ({ children }: any) => {
   // --------------------------------------------------------
   const approveUSDT = useCallback(
     async (amount: number) => {
-      if (!walletClient) throw new Error("Wallet not connected");
-      if (!usdtAddress || !mainAddress) throw new Error("Missing addresses");
+      try {
+        if (!walletClient) throw new Error("Wallet not connected");
+        if (!usdtAddress || !mainAddress) throw new Error("Missing addresses");
 
-      const amountWei = parseUnits(amount.toString(), 18);
+        const amountWei = parseUnits(amount.toString(), 18);
 
-      return walletClient.writeContract({
-        address: usdtAddress,
-        abi: erc20ABI,
-        functionName: "approve",
-        args: [mainAddress, amountWei],
-      });
+        await walletClient.writeContract({
+          address: usdtAddress,
+          abi: erc20ABI,
+          functionName: "approve",
+          args: [mainAddress, amountWei],
+        });
+      } catch (err: any) {
+        const message =
+          err?.shortMessage ||
+          err?.message ||
+          err?.cause?.shortMessage ||
+          err?.cause?.message ||
+          "Approval failed";
+
+        toast.error(message);
+        console.error("APPROVE ERROR:", err);
+      }
     },
     [walletClient, usdtAddress, mainAddress]
   );
 
+  function getReferrer(
+    address: `0x${string}` | undefined,
+    userRef: `0x${string}` | undefined
+  ): `0x${string}` {
+    if (typeof window === "undefined") return DEFAULT_REFERRER;
+
+    // If user already has referrer in the contract — use it
+    if (userRef && userRef !== "0x0000000000000000000000000000000000000000") {
+      return userRef;
+    }
+
+    // If the wallet IS the default referrer (admin) — keep it
+    if (address === DEFAULT_REFERRER) {
+      return DEFAULT_REFERRER;
+    }
+
+    // If referrer in URL (?ref=0x...)
+    try {
+      const url = new URL(window.location.href);
+      const ref = url.searchParams.get("ref");
+      if (ref && /^0x[a-fA-F0-9]{40}$/.test(ref)) {
+        return ref as `0x${string}`;
+      }
+    } catch (e) {
+      console.warn("Invalid referral link");
+    }
+
+    // fallback
+    return DEFAULT_REFERRER;
+  }
+
   // --------------------------------------------------------
   // Join Plan
   // --------------------------------------------------------
+  //  const joinPlan = useCallback(
+  //   async (amount: number, ref?: `0x${string}`) => {
+  //     if (!walletClient) throw new Error("Wallet not connected");
+  //     if (!mainAddress) throw new Error("Missing contract");
+
+  //     const userRef = state.user?.referrer;
+  //     const resolvedRef = getReferrer(address, userRef);
+
+  //     const amountWei = parseUnits(amount.toString(), 18);
+
+  //     // 🔥 Optional: ask user to confirm auto-referral
+  //     if (!userRef || userRef === "0x0000000000000000000000000000000000000000") {
+  //       const ok = confirm(
+  //         `You are joining under referrer:\n${resolvedRef}\n\nClick OK to continue.`
+  //       );
+  //       if (!ok) return;
+  //     }
+
+  //     // 1. Approve USDT first
+  //     await walletClient.writeContract({
+  //       address: usdtAddress!,
+  //       abi: erc20ABI,
+  //       functionName: "approve",
+  //       args: [mainAddress, amountWei],
+  //     });
+
+  //     // 2. Call joinPlan
+  //     await walletClient.writeContract({
+  //       address: mainAddress,
+  //       abi: ABI,
+  //       functionName: "joinPlan",
+  //       args: [ref ?? resolvedRef, amountWei],
+  //     });
+
+  //     await fetchAll();
+  //   },
+  //   [walletClient, mainAddress, state.user, usdtAddress, fetchAll]
+  // );
+
   const joinPlan = useCallback(
-    async (amount: number, referrer?: `0x${string}`) => {
+    async (amount: number, ref?: `0x${string}`) => {
       if (!walletClient) throw new Error("Wallet not connected");
       if (!mainAddress) throw new Error("Missing contract");
 
+      const userRef = state.user?.referrer;
+      const resolvedRef = getReferrer(address, userRef);
+
       const amountWei = parseUnits(amount.toString(), 18);
 
-      await walletClient.writeContract({
-        address: mainAddress,
-        abi: ABI,
-        functionName: "joinPlan",
-        args: [referrer ?? DEFAULT_REFERRER, amountWei],
-      });
+      // --- 🔥 React Hot Toast Confirmation ---
+      if (
+        !userRef ||
+        userRef === "0x0000000000000000000000000000000000000000"
+      ) {
+        const proceed = await new Promise<boolean>((resolve) => {
+          toast(
+            (t) => (
+              <div className="p-2">
+                <p className="font-semibold mb-2">Joining under referrer:</p>
+                <p className="text-xs break-all mb-2 text-black">
+                  {resolvedRef}
+                </p>
+
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => {
+                      toast.dismiss(t.id);
+                      resolve(true);
+                    }}
+                    className="px-3 py-1 bg-green-600 rounded text-white"
+                  >
+                    Confirm
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      toast.dismiss(t.id);
+                      resolve(false);
+                    }}
+                    className="px-3 py-1 bg-gray-500 rounded text-white"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ),
+            {
+              duration: 999999,
+            }
+          );
+        });
+
+        if (!proceed) return;
+      }
+
+      // --- APPROVE ---
+      await toast.promise(
+        walletClient.writeContract({
+          address: usdtAddress!,
+          abi: erc20ABI,
+          functionName: "approve",
+          args: [mainAddress, amountWei],
+        }),
+        {
+          loading: "Approving USDT...",
+          success: "Approved!",
+          error: "Approval failed",
+        }
+      );
+
+      // --- JOIN PLAN ---
+      await toast.promise(
+        walletClient.writeContract({
+          address: mainAddress,
+          abi: ABI,
+          functionName: "joinPlan",
+          args: [ref ?? resolvedRef, amountWei],
+        }),
+        {
+          loading: "Joining plan...",
+          success: "Plan activated!",
+          error: "Join failed",
+        }
+      );
 
       await fetchAll();
     },
-    [walletClient, mainAddress, fetchAll]
+    [walletClient, mainAddress, state.user, usdtAddress, fetchAll]
   );
 
   // --------------------------------------------------------

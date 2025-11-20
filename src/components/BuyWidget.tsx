@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useProtocol } from "@/contexts/ProtocolContext";
 import Button from "./ui/Button";
+import toast from "react-hot-toast";
 
 const BuyWidget = ({ className = "" }) => {
   const { actions, data } = useProtocol();
@@ -16,17 +17,29 @@ const BuyWidget = ({ className = "" }) => {
   const handleJoinNow = async () => {
     try {
       setLoading(true);
-      await actions.approveUSDT(Number(amountIn));
-      
+
       await actions.joinPlan(Number(amountIn));
       setAmountIn("");
     } catch (err) {
       console.error("JOIN FAILED:", err);
-      alert(err instanceof Error ? err.message : "Join failed");
+      toast.error(
+        err instanceof Error && err.message
+          ? "User rejected the request"
+          : "Join failed"
+      );
     } finally {
       setLoading(false);
     }
   };
+  const amount = Number(amountIn);
+
+  const isDisabled =
+    loading ||
+    !amountIn ||
+    isNaN(amount) ||
+    amount < minPurchase ||
+    amount > maxPurchase ||
+    amount > walletBalance;
 
   return (
     <div className={`${className} text-black rounded-lg border p-8`}>
@@ -42,11 +55,10 @@ const BuyWidget = ({ className = "" }) => {
             value={amountIn}
             onChange={(e) => setAmountIn(e.target.value)}
             placeholder="0.00"
+            min={0}
             className="w-full bg-transparent text-black focus:outline-none"
           />
-          <p className="text-sm text-black">
-            {walletBalance} USDT Available
-          </p>
+          <p className="text-sm text-black">{walletBalance} USDT Available</p>
         </div>
 
         <div className="text-sm">
@@ -57,14 +69,8 @@ const BuyWidget = ({ className = "" }) => {
 
       <Button
         handleClick={handleJoinNow}
-        disabled={
-          loading ||
-          !amountIn ||
-          Number(amountIn) < minPurchase ||
-          Number(amountIn) > maxPurchase ||
-          Number(amountIn) > walletBalance
-        }
-        extraClasses="w-full mt-4"
+        disabled={isDisabled}
+        extraClasses={`w-full mt-4 ${isDisabled ? "opacity-50 cursor-not-allowed":""}`}
       >
         {loading ? "Processing..." : "Join Now"}
       </Button>
