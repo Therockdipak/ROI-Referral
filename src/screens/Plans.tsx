@@ -1,5 +1,5 @@
 "use client";
-
+ 
 import React, { useMemo, useState } from "react";
 import { Address, formatUnits } from "viem";
 import { useProtocol } from "@/contexts/ProtocolContext";
@@ -10,7 +10,7 @@ import HistoryPanel from "@/components/History";
 import WithdrawStatsCard from "@/components/WithdrawStatsCard";
 import CoinSalesCard from "@/components/CoinSaleCard";
 import ReferralLevals from "@/components/ReferralLevels";
-import TestBalance from "@/components/BalanceCheck";
+// import TestBalance from "@/components/BalanceCheck";
 type Plan = {
   name: string;
   baseDeposit: number; // in USD
@@ -18,7 +18,7 @@ type Plan = {
   topUps: { step: number; amount: string }[];
   popular?: boolean;
 };
-
+ 
 const plans: Plan[] = [
   {
     name: "Plan 1",
@@ -52,7 +52,7 @@ const plans: Plan[] = [
     ],
   },
 ];
-
+ 
 function fmtUSDc(cents?: bigint | number) {
   if (cents === undefined) return "-";
   const c = typeof cents === "number" ? BigInt(cents) : cents;
@@ -64,12 +64,12 @@ export function fmtTs(ts?: bigint) {
   const d = new Date(Number(ts) * 1000);
   return d.toLocaleString();
 }
-
-
+ 
+ 
 export default function PlansAndActions() {
-
+ 
   const { data, actions } = useProtocol();
-  console.log("data", data);
+ 
   const usdtReadable = data?.user?.usdtBalance
     ? formatUnits(data.user.usdtBalance, 18)
     : "0";
@@ -120,7 +120,7 @@ export default function PlansAndActions() {
                     </span>
                   )}
                 </div>
-
+ 
                 <div className="p-4">
                   {/* Shows 1.5x for base (your contract takes +50% USDT on base) */}
                   <p className="text-4xl font-bold">
@@ -128,19 +128,19 @@ export default function PlansAndActions() {
                     {plan.baseDeposit}
                   </p>
                   <p className="text-sm">Base Deposit</p>
-
+ 
                   <button
-                    onClick={() => actions.buyBooster(plan.baseDeposit)}
+                    // onClick={() => handleSelectPlan(plan.baseDeposit)}
                     className="mt-4 bg-foreground hover:bg-hover hover:text-black hover:border hover:border-border-sec text-white w-full rounded-md py-2 disabled:opacity-60"
                   >
                     Select Plan
                   </button>
-
+ 
                   {/* <div className="border my-4" />
                         <p className="text-sm">Each Step Reward</p>
                         <h4 className="text-2xl font-semibold">${plan.stepReward}</h4>
                         <p className="mt-4 text-sm">Top-Up Requirements</p>
-
+ 
                         <div className="grid grid-cols-3 gap-2 mt-2">
                           {plan.topUps.map((top, i) => (
                               <div key={i} className="border rounded-lg py-2 text-center">
@@ -155,21 +155,21 @@ export default function PlansAndActions() {
           </div>
         </section>
       }
-
-      <HistoryPanel />
-      <TestBalance />
+ 
+      {/* <HistoryPanel /> */}
+      {/* <TestBalance /> */}
       <ReferralLevals />
-      <VipRequirementsTable />
+      {/* <VipRequirementsTable /> */}
     </div>
   );
 }
-
+ 
 // --- helpers (put near the top of the file, below fmtUSDc/fmtTs) ---
 function secsUntil(ts: number) {
   const now = Math.floor(Date.now() / 1000);
   return Math.max(0, ts - now);
 }
-
+ 
 function humanizeEta(seconds: number) {
   if (seconds <= 0) return "now";
   const d = Math.floor(seconds / 86400);
@@ -179,10 +179,10 @@ function humanizeEta(seconds: number) {
   if (h > 0) return `${h}h ${m}m`;
   return `${m}m`;
 }
-
+ 
 /** True if this tranche has completed its first 40-day cycle (4 steps).
- *  Works whether user has actively claimed or just waited out the time windows.
- */
+*  Works whether user has actively claimed or just waited out the time windows.
+*/
 function trancheCompleted40d(
   tranche:
     | {
@@ -199,24 +199,25 @@ function trancheCompleted40d(
   // If the contract already marked completion, we're done.
   if (tranche.needsReactivate || (tranche.payoutsMade ?? 0) >= 4)
     return { done: true };
-
+ 
   // Time-based check: when would the 4th payout become due?
   const rp = Number(rewardPeriodSec);
   if (!rp || tranche.nextClaimAt === 0n) return { done: false };
-
+ 
   const made = tranche.payoutsMade ?? 0;
   const remaining = Math.max(0, 4 - made);
   if (remaining === 0) return { done: true };
-
+ 
   // nextClaimAt is when the NEXT payout becomes due; the last (4th) due time is:
   // lastDueAt = nextClaimAt + (remaining - 1) * rewardPeriod
   const nextDue = Number(tranche.nextClaimAt);
   const lastDueAt = nextDue + (remaining - 1) * rp;
-
+ 
   const now = Math.floor(Date.now() / 1000);
   if (now >= lastDueAt) return { done: true, unlockAt: lastDueAt, etaSec: 0 };
-
+ 
   return { done: false, unlockAt: lastDueAt, etaSec: lastDueAt - now };
 }
-
+ 
 const gt0 = (x?: bigint) => (x ?? 0n) > 0n;
+ 

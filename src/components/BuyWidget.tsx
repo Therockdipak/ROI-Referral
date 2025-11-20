@@ -1,23 +1,21 @@
 import React, { useState } from "react";
 import { useProtocol } from "@/contexts/ProtocolContext";
 import Button from "./ui/Button";
-
+ 
 const BuyWidget = ({ className = "" }) => {
   const { actions, data } = useProtocol();
-
+ 
   const [amountIn, setAmountIn] = useState("");
   const [loading, setLoading] = useState(false);
-
+ 
   const minPurchase = 1;
   const maxPurchase = 50;
-
+ 
   const walletBalance = Number(data.user?.usdtBalance || 0n) / 1e18;
-
+ 
   const handleJoinNow = async () => {
     try {
       setLoading(true);
-      await actions.approveUSDT(Number(amountIn));
-      
       await actions.joinPlan(Number(amountIn));
       setAmountIn("");
     } catch (err) {
@@ -27,15 +25,15 @@ const BuyWidget = ({ className = "" }) => {
       setLoading(false);
     }
   };
-
+ 
   return (
-    <div className={`${className} text-black rounded-lg border p-8`}>
+    <div className={`${className} text-black rounded-3xl border p-8`}>
       <div className="flex flex-col gap-4">
         <div className="flex justify-between items-center">
           <p className="text-xl">Join Now</p>
           <p>USDT</p>
         </div>
-
+ 
         <div className="p-3 text-2xl rounded-xl border border-[#777676]">
           <input
             type="number"
@@ -48,13 +46,13 @@ const BuyWidget = ({ className = "" }) => {
             {walletBalance} USDT Available
           </p>
         </div>
-
+ 
         <div className="text-sm">
           <p>Minimum Purchase: ${minPurchase} USDT</p>
           <p>Maximum Purchase: ${maxPurchase} USDT</p>
         </div>
       </div>
-
+ 
       <Button
         handleClick={handleJoinNow}
         disabled={
@@ -71,5 +69,5 @@ const BuyWidget = ({ className = "" }) => {
     </div>
   );
 };
-
+ 
 export default BuyWidget;

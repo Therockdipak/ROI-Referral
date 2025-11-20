@@ -68,7 +68,7 @@ module.exports = {
       ],
     },
     chaple: {
-      url: "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+      url: "https://data-seed-prebsc-1-s1.bnbchain.org:8545/",
       chainId: 97,
       accounts: [PRIVATE_KEY],
       gasPrice: 1000000000,

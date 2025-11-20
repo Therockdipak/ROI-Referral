@@ -18,14 +18,14 @@ export const contracts: {
     //     pool: '0xDa715C7b0eF882FDE0d90aB41582CE8B5d557Acd',
     // },
     [hardhat.id]: {
-        main: '0x610178dA211FEF7D417bC0e6FeD39F05609AD788',
-        usdt: '0x5FbDB2315678afecb367f032d93F642f64180aa3',
+        main: '0xD4858c36E4D9C22dE99D9784C27fC3E25EA75e36',
+        usdt: '0x81992f6E4fcECEFa149219671234350e61a47b54',
         // vip: '0xc6e7DF5E7b4f2A278906862b61205850344D4e7d',
         // treasury: '0xc6e7DF5E7b4f2A278906862b61205850344D4e7d',
     },
     [bscTestnet.id]: {
-        main: '0x256821B57d2C81D66da0a51EE475FF4C5C1C29a8',
-        usdt: '0x2aBf18D19f528C1F7665F15065190c81745e923F',
+        main: '0x23b904592E11AE17e3017BfDbB7a54c7B6970849',
+        usdt: '0x909e1fad834a07021693576173815431183A2Da8',
         // vip: '0x40D9D29f6233f9c34794e9542194a43De5DaCf5B',
         // treasury: '0xa15722E709139Cc8C3637f41900b3D6fCfc86F9D',
     },

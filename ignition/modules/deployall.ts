@@ -10,3 +10,7 @@ module.exports = buildModule("ROIReferralTestnetDeployment", (m) => {
 
   return { usdt, roiReferral };
 });
+
+
+// USDT_Token - 0x909e1fad834a07021693576173815431183A2Da8
+// ROIReferral_Contract - 0x23b904592E11AE17e3017BfDbB7a54c7B6970849
