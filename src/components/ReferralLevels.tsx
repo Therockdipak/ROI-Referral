@@ -1,8 +1,10 @@
 import { useProtocol } from "@/contexts/ProtocolContext";
 import { useMemo } from "react";
+import { formatUnits } from "viem";
 
 const ReferralLevals = () => {
   const { data, actions } = useProtocol();
+
   const numUSDCents = (c?: bigint) => Number(c ?? 0n) / 100;
   const levels = useMemo(() => {
     return Array.from({ length: 10 }).map((_, i) => {
@@ -106,7 +108,7 @@ const ReferralLevals = () => {
         <div className="grid md:grid-cols-4 gap-4 mt-4">
           <InfoTile
             label="Referral Rewards Received"
-            value={data.referralBusiness}
+            value={(data.referralBusiness)}
           />
           <InfoTile label="Direct Referrals" value={data.directs} />
           <InfoTile label="Your Team Members" value={data.teamCount} />
@@ -124,7 +126,7 @@ const ReferralLevals = () => {
             <thead className="border-b bg-muted/30">
               <tr className="text-left">
                 <th className="px-3 py-2">Level</th>
-                <th className="px-3 py-2">Self Stake</th>
+                <th className="px-3 py-2">Reward Received</th>
 
                 <th className="px-3 py-2">Eligible</th>
                 <th className="px-3 py-2">One-Time</th>
@@ -151,7 +153,7 @@ const ReferralLevals = () => {
                       <span className="inline-flex bg-green-600 text-white rounded px-2 py-0.5 text-xs">
                         Unlocked
                       </span>
-                    ) : (
+                    ) : ( 
                       <button
                         onClick={() => actions.buyLevelBoost()}
                         className="inline-flex bg-yellow-500 text-black rounded px-2 py-0.5 text-xs"
@@ -178,8 +180,6 @@ const ReferralLevals = () => {
               </div>
 
               <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
-                {/* <InfoRow label="Self Stake" value={`US$${req.self}`} /> */}
-
                 <div className="col-span-2">
                   {req.isFree ? (
                     <div className="inline-flex bg-foreground text-white rounded px-2 py-0.5 text-xs">

@@ -8,7 +8,7 @@ import { formatUnits } from "viem";
 const fmtUSD = (n: number) =>
   n.toLocaleString(undefined, { style: "currency", currency: "USD" });
 
-const fmtDate = (ts: number) =>
+export const fmtDate = (ts: number) =>
   ts
     ? new Date(ts * 1000).toLocaleString(undefined, {
         year: "numeric",
@@ -69,10 +69,7 @@ function Line({ label, value }: { label: string; value: React.ReactNode }) {
 }
 
 // ---------- Tabs ----------
-type TabKey =
-  | "deposits"
-  | "refAccr"
-  | "withdraws"
+type TabKey = "deposits" | "refAccr" | "withdraws";
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "deposits", label: "Deposits" },
@@ -86,24 +83,17 @@ const STATIC_DATA = {
     { time: 1710000000, amount: 150, price: 1.25 },
     { time: 1710100000, amount: 300, price: 1.32 },
   ],
- 
+
   refAccr: [
     { time: 1710400000, usd: 10, level: 2 },
     { time: 1710500000, usd: 14, level: 3 },
   ],
-  
-  withdraws: [
-    { time: 1710800000, usd: 120, net: 100, fee: 20, price: 1.15 },
-  ],
-  
+
+  withdraws: [{ time: 1710800000, usd: 120, net: 100, fee: 20, price: 1.15 }],
 };
 
 // ---------- MAIN COMPONENT (unchanged name) ----------
-export default function HistoryTabs({
-  onlyShow,
-}: {
-  onlyShow?: TabKey;
-}) {
+export default function HistoryTabs({ onlyShow }: { onlyShow?: TabKey }) {
   const pageSize = 10;
 
   const [tab, setTab] = React.useState<TabKey>("deposits");
@@ -140,15 +130,11 @@ export default function HistoryTabs({
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`px-3 py-1.5 rounded-lg border text-sm ${
-                tab === t.key
-                  ? "bg-foreground text-white"
-                  : "hover:bg-muted"
+                tab === t.key ? "bg-foreground text-white" : "hover:bg-muted"
               }`}
             >
               {t.label}
-              <span className="ml-2 inline-flex rounded bg-muted px-2 py-0.5 text-[10px]">
-                {STATIC_DATA[t.key].length}
-              </span>
+              
             </button>
           ))}
         </div>
@@ -168,26 +154,25 @@ export default function HistoryTabs({
   );
 }
 
-// ---------- Table Selector ----------
 function renderTable(tab: TabKey, rows: any[]) {
   switch (tab) {
     case "deposits":
-      return <DepositTable rows={rows} />;
-   
+      return <DepositTable  />;
+
     case "refAccr":
-      return <ReferralTable rows={rows} />;
-    
+      return <ReferralTable  />;
+
     case "withdraws":
-      return <WithdrawTable rows={rows} />;
-    
+      return <WithdrawTable />;
+
     default:
       return null;
   }
 }
 
 // ---------- Individual Tables ----------
-function DepositTable({ rows }: { rows: any[] }) {
-  const {data} = useProtocol()
+function DepositTable() {
+  const { data } = useProtocol();
   return (
     <div>
       <table className="w-full text-sm">
@@ -198,12 +183,18 @@ function DepositTable({ rows }: { rows: any[] }) {
           </tr>
         </thead>
         <tbody>
-          {data?.history?.deposits?.map((r, i) => (
-            <tr key={i} className="border-b">
-              <td className="px-3 py-2">{fmtDate(Number(r.timestamp))}</td>
-              <td className="px-3 py-2">{formatUnits(r.amount, 18)}</td>
+          {data?.history?.deposits && data.history.deposits.length > 0 ? (
+            data?.history?.deposits?.map((r, i) => (
+              <tr key={i} className="border-b">
+                <td className="px-3 py-2">{fmtDate(Number(r.timestamp))}</td>
+                <td className="px-3 py-2">{formatUnits(r.amount, 18)}</td>
+              </tr>
+            ))
+          ) : (
+            <tr className="">
+              <td className="px-3 py-2 text-center" colSpan={2}>No deposits yet.</td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
 
@@ -219,10 +210,8 @@ function DepositTable({ rows }: { rows: any[] }) {
   );
 }
 
-
-
-function ReferralTable({ rows }: { rows: any[] }) {
-  const {data} = useProtocol()
+function ReferralTable() {
+  const { data } = useProtocol();
   return (
     <table className="w-full text-sm">
       <thead className="border-b bg-muted/30">
@@ -233,22 +222,25 @@ function ReferralTable({ rows }: { rows: any[] }) {
         </tr>
       </thead>
       <tbody>
-        {data?.history?.rewards.map((r, i) => (
-          <tr key={i} className="border-b">
-            <td className="px-3 py-2">{fmtDate(Number(r.timestamp))}</td>
-            <td className="px-3 py-2">{formatUnits(r.amount, 18)}</td>
-            <td className="px-3 py-2">{r.level}</td>
-          </tr>
-        ))}
+        {data.history.rewards && data.history.rewards.length ? (
+          data?.history?.rewards.map((r, i) => (
+            <tr key={i} className="border-b">
+              <td className="px-3 py-2">{fmtDate(Number(r.timestamp))}</td>
+              <td className="px-3 py-2">{formatUnits(r.amount, 18)}</td>
+              <td className="px-3 py-2">{r.level}</td>
+            </tr>
+          ))
+        ) : (
+          <tr >
+            <td className="px-3 py-2 text-center" colSpan={3}>No reward yet.</td></tr>
+        )}
       </tbody>
     </table>
   );
 }
 
-
-
-function WithdrawTable({ rows }: { rows: any[] }) {
-  const {data} = useProtocol()
+function WithdrawTable() {
+  const { data } = useProtocol();
 
   return (
     <table className="w-full text-sm">
@@ -261,20 +253,23 @@ function WithdrawTable({ rows }: { rows: any[] }) {
         </tr>
       </thead>
       <tbody>
-        {data?.history?.withdrawals.map((r, i) => (
-          <tr key={i} className="border-b">
-            <td className="px-3 py-2">{fmtDate(Number(r.timestamp))}</td>
-            <td className="px-3 py-2">{r.netAmount}</td>
-            <td className="px-3 py-2">{r.fee}</td>
-            <td className="px-3 py-2">${formatUnits(r.amount, 18)}</td>
-          </tr>
-        ))}
+        {data.history.withdrawals && data.history.withdrawals.length ? (
+          data?.history?.withdrawals.map((r, i) => (
+            <tr key={i} className="border-b">
+              <td className="px-3 py-2">{fmtDate(Number(r.timestamp))}</td>
+              <td className="px-3 py-2">{r.netAmount}</td>
+              <td className="px-3 py-2">{r.fee}</td>
+              <td className="px-3 py-2">${formatUnits(r.amount, 18)}</td>
+            </tr>
+          ))
+        ) : (
+          <tr className="">
+            <td className="px-3 py-2 text-center" colSpan={4}>No Withdrawal yet.</td></tr>
+        )}
       </tbody>
     </table>
   );
 }
-
-
 
 // ---------- Section wrapper ----------
 function HistorySection({

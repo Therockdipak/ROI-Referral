@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useProtocol } from "@/contexts/ProtocolContext";
- 
+
 // ---------- small helpers ----------
 const fmtUSDc = (c?: bigint) =>
   c === undefined
@@ -19,10 +19,10 @@ const fmtTok = (x?: bigint) =>
     : (Number(x) / 1e18).toLocaleString(undefined, {
         maximumFractionDigits: 6,
       });
- 
+
 const fmtDate = (s?: bigint) =>
   !s || s === 0n ? "—" : new Date(Number(s) * 1000).toLocaleString();
- 
+
 type Countdown = {
   due: boolean;
   d: number;
@@ -92,25 +92,17 @@ export default function WithdrawStatsCard() {
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-semibold">Withdrawals</h3>
         <div className="flex items-center justify-center gap-2">
-          {/* <button
-                        onClick={() => actions.}
-                        className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
-                    >
-                        Refresh
-                    </button> */}
           <button
-            // onClick={() => actions.buyBooster()}
+            onClick={() => actions.refresh}
             className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
-            // disabled={actions.loading.claimReferral || disableAll}
           >
-            Boost
+            Refresh
           </button>
           <button
-            // disabled={!canClaim || disableAll || loading}
-            onClick={() => actions.claimROI}
+            onClick={() => actions.withdrawUSDT}
             className="px-4 py-2 text-sm rounded-md border disabled:opacity-60"
           >
-            Claim
+            Withdraw
           </button>
         </div>
       </div>
@@ -132,10 +124,11 @@ export default function WithdrawStatsCard() {
         />
         <div className="rounded-lg border p-3">
           <div className="text-xs text-muted-foreground">Next Claim</div>
-           {
-            data.nextClaim
-           }
+          {data.nextClaim}
         </div>
+        <Tile label="Withdrawable" value={data.withdrawable} />
+        <Tile label="Daily Limit" value={formatUnits(data.dailyLimit, 18)} />
+
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
